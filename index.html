@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2023諾貝爾生醫獎_mRNA疫苗｜麗山高中生物科教學網頁</title>
+  <style>
+    :root {
+      --ink: #18212f;
+      --muted: #647084;
+      --paper: #fffdf8;
+      --line: #e5ddcf;
+      --teal: #0f766e;
+      --teal-deep: #134e4a;
+      --coral: #c2410c;
+      --amber: #b45309;
+      --rose: #be123c;
+      --green: #166534;
+      --blue: #1d4ed8;
+      --soft-teal: #e6f5f2;
+      --soft-coral: #fff1e9;
+      --soft-amber: #fff7db;
+      --soft-rose: #fff1f2;
+      --shadow: 0 18px 45px rgba(24, 33, 47, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.75;
+      background:
+        linear-gradient(110deg, rgba(15, 118, 110, 0.10), transparent 34%),
+        linear-gradient(240deg, rgba(194, 65, 12, 0.10), transparent 32%),
+        #f7f4ee;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(229, 221, 207, 0.88);
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--teal-deep);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #334155;
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover {
+      background: var(--soft-teal);
+      color: var(--teal-deep);
+    }
+
+    header {
+      padding: 56px 0 34px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      padding: 48px;
+      color: white;
+      background:
+        linear-gradient(135deg, rgba(19, 78, 74, 0.96), rgba(15, 118, 110, 0.9)),
+        radial-gradient(circle at top right, rgba(245, 158, 11, 0.6), transparent 44%);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      color: #fef9c3;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 22px 0 16px;
+      font-size: clamp(2.2rem, 5vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      max-width: 720px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.13rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .btn.primary {
+      color: var(--teal-deep);
+      background: #fef3c7;
+    }
+
+    .btn.ghost {
+      color: white;
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .quick-panel {
+      display: grid;
+      gap: 14px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--coral);
+      font-size: 1.8rem;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    main {
+      padding-bottom: 64px;
+    }
+
+    section {
+      margin-top: 34px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.94);
+      box-shadow: 0 8px 24px rgba(24, 33, 47, 0.06);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--teal-deep);
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      color: var(--coral);
+      font-size: 1.2rem;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: #334155;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .concept {
+      min-height: 190px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .concept:nth-child(1) { border-top: 5px solid var(--teal); }
+    .concept:nth-child(2) { border-top: 5px solid var(--coral); }
+    .concept:nth-child(3) { border-top: 5px solid var(--amber); }
+    .concept:nth-child(4) { border-top: 5px solid var(--rose); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .step {
+      position: relative;
+      min-height: 118px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .step b {
+      display: block;
+      color: var(--teal-deep);
+      font-size: 1.02rem;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .video-wrap {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #111827;
+    }
+
+    video, iframe.video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      background: #0f172a;
+    }
+
+    .note {
+      padding: 18px;
+      border-left: 5px solid var(--amber);
+      border-radius: 8px;
+      background: var(--soft-amber);
+      color: #57340a;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .time-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .time-item strong {
+      color: var(--rose);
+      font-size: 1.05rem;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .resource {
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .resource:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(24, 33, 47, 0.12);
+    }
+
+    .thumb {
+      display: grid;
+      min-height: 178px;
+      place-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: #f3f6f4;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .thumb.doc {
+      color: var(--teal-deep);
+      font-size: 3rem;
+      font-weight: 900;
+    }
+
+    .resource-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .tag {
+      align-self: flex-start;
+      margin-bottom: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--soft-coral);
+      color: var(--coral);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .resource p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .resource-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .mini-btn {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--teal-deep);
+      font-weight: 800;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--teal);
+      background: var(--soft-teal);
+    }
+
+    .lesson-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .lesson-table th,
+    .lesson-table td {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .lesson-table th {
+      color: white;
+      background: var(--teal-deep);
+    }
+
+    .lesson-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .question-bank {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .q-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .q-card b {
+      color: var(--rose);
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .source-list li {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .source-list a {
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .concept-grid,
+      .resource-grid,
+      .question-bank {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        width: min(100% - 20px, 1180px);
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .hero-copy,
+      section {
+        padding: 24px;
+      }
+
+      .metric-grid,
+      .concept-grid,
+      .resource-grid,
+      .question-bank,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head,
+      .time-item {
+        display: block;
+      }
+
+      .lesson-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <nav class="shell nav" aria-label="主導覽">
+      <a class="brand" href="#top">麗山高中生物科｜林獻升老師製作</a>
+      <div class="nav-links">
+        <a href="#concept">核心概念</a>
+        <a href="#video">原始影片</a>
+        <a href="#lesson">教學流程</a>
+        <a href="#resources">素材庫</a>
+        <a href="#assessment">評量設計</a>
+      </div>
+    </nav>
+  </div>
+
+  <header id="top">
+    <div class="shell hero">
+      <div class="hero-copy">
+        <span class="eyebrow">2023 Nobel Prize in Physiology or Medicine</span>
+        <h1>2023諾貝爾生醫獎_mRNA疫苗</h1>
+        <p>這份教學網頁將資料夾內的影片、學習單、科普文章、補充文章、資訊圖、試卷、考題詳解與簡報整理為一套完整課程。主軸聚焦卡塔林．卡里科與德魯．魏斯曼如何以核苷修飾突破 mRNA 疫苗的免疫瓶頸，並連結高中生物的中心法則、基因表現、先天免疫、疫苗技術與科學本質。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#video">播放教材影片</a>
+          <a class="btn ghost" href="#resources">開啟全部素材</a>
+        </div>
+      </div>
+      <aside class="quick-panel" aria-label="課程摘要">
+        <div class="metric-grid">
+          <div class="metric"><strong>66</strong><span>病毒序列公布後，mRNA 候選疫苗進入臨床試驗的代表性速度</span></div>
+          <div class="metric"><strong>2005</strong><span>卡里科與魏斯曼發表核苷修飾關鍵研究</span></div>
+          <div class="metric"><strong>14</strong><span>資料夾內主要教學素材檔案</span></div>
+          <div class="metric"><strong>5</strong><span>適合串接的課程模組</span></div>
+        </div>
+        <div class="note">適用章節：中心法則、轉錄與轉譯、基因表現調控、先天性免疫、抗原辨識、疫苗科技、科學史與科學本質。</div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="concept">
+      <div class="section-head">
+        <h2>核心概念地圖</h2>
+        <p>依照資料夾內學習單、補充指南與科普文章內容，整理成學生最容易建立連結的四個概念支點。</p>
+      </div>
+      <div class="concept-grid">
+        <article class="concept">
+          <h3>mRNA 是限時工作單</h3>
+          <p>DNA 保存藍圖，mRNA 將特定基因訊息帶到核糖體，讓細胞暫時製造指定蛋白質。疫苗應用中，細胞會生產病毒抗原片段，協助免疫系統預演敵人樣貌。</p>
+        </article>
+        <article class="concept">
+          <h3>未修飾 mRNA 會被視為警報</h3>
+          <p>外源性 RNA 容易被內吞體中的 TLR3、TLR7、TLR8 等模式識別受體偵測，引發干擾素與促發炎細胞激素，造成強烈發炎並抑制蛋白質翻譯。</p>
+        </article>
+        <article class="concept">
+          <h3>假尿嘧啶讓訊息通過關卡</h3>
+          <p>將尿嘧啶替換為假尿嘧啶或 N1-甲基假尿嘧啶，可降低先天免疫辨識，同時提升 mRNA 穩定度與翻譯效率，成為 COVID-19 mRNA 疫苗的生化基礎。</p>
+        </article>
+        <article class="concept">
+          <h3>LNP 是遞送保護殼</h3>
+          <p>脂質奈米顆粒保護 mRNA 免於 RNase 分解，協助穿越細胞膜並釋放到細胞質，使核糖體能讀取訊息、產生抗原蛋白。</p>
+        </article>
+      </div>
+      <div class="flow" aria-label="mRNA疫苗作用流程">
+        <div class="step"><b>1. 設計序列</b><span>由病毒抗原基因決定 mRNA 編碼內容。</span></div>
+        <div class="step"><b>2. 核苷修飾</b><span>降低 TLR 偵測，提升翻譯效率。</span></div>
+        <div class="step"><b>3. LNP 封裝</b><span>避免降解，協助進入細胞。</span></div>
+        <div class="step"><b>4. 翻譯抗原</b><span>宿主細胞短暫製造目標蛋白。</span></div>
+        <div class="step"><b>5. 建立記憶</b><span>B 細胞與 T 細胞形成保護性免疫記憶。</span></div>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="section-head">
+        <h2>原始影片與課程導入</h2>
+        <p>影片適合作為第一節課導入：先從科學家的挫折故事引起動機，再回到中心法則與免疫辨識機制。</p>
+      </div>
+      <div class="two-col">
+        <div class="video-wrap">
+          <iframe class="video-frame" src="https://drive.google.com/file/d/1ZO4YpU_-96LH6TQGRuJYQ321UxYfMG2V/preview" allow="autoplay"></iframe>
+        </div>
+        <div>
+          <h3>導入提問</h3>
+          <p class="lead">如果 mRNA 這麼容易分解、又會被免疫系統當成危險訊號，為什麼它最後反而成為人類最快速應對新興傳染病的疫苗平台？</p>
+          <p>建議先讓學生記錄影片中的三個困境：mRNA 不穩定、未修飾 mRNA 引發免疫風暴、非主流研究長期不被資助。接著請學生用「中心法則」解釋 mRNA 疫苗為什麼可行，再用「TLR 與核苷修飾」解釋它為什麼原本不可行。</p>
+          <div class="resource-actions">
+            <a class="mini-btn" href="https://drive.google.com/file/d/1ZO4YpU_-96LH6TQGRuJYQ321UxYfMG2V/view?usp=sharing">開啟本機影片</a>
+            <a class="mini-btn" href="https://pansci.asia/archives/371366">開啟泛科學原文</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lesson">
+      <div class="section-head">
+        <h2>建議教學流程</h2>
+        <p>可依一節課、兩節課或專題課調整。此版本把資料夾內素材整合為完整教學路線。</p>
+      </div>
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>階段</th>
+            <th>教學活動</th>
+            <th>搭配素材</th>
+            <th>學習重點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>課前預習</td>
+            <td>閱讀「mRNA 的奇幻旅程」，圈出卡里科遇到的三個困境。</td>
+            <td>科普文章 PDF / DOCX</td>
+            <td>科學本質、研究挫折、非主流研究的價值。</td>
+          </tr>
+          <tr>
+            <td>課程導入</td>
+            <td>播放泛科學影片，請學生用一句話寫出「mRNA 為何曾被視為笑話」。</td>
+            <td>泛科學影片、本頁影片區</td>
+            <td>建立學習動機，連結新冠疫苗與諾貝爾獎。</td>
+          </tr>
+          <tr>
+            <td>概念建構</td>
+            <td>用資訊圖與簡報講解中心法則、TLR 偵測、假尿嘧啶修飾與 LNP 遞送。</td>
+            <td>資訊圖、科普簡報、補充文章</td>
+            <td>轉錄轉譯、先天免疫、核苷修飾、生物技術應用。</td>
+          </tr>
+          <tr>
+            <td>學習單討論</td>
+            <td>完成學生版學習單，教師版用於追問與補充評分標準。</td>
+            <td>學生版學習單、教師版學習單</td>
+            <td>概念判讀、資料分析、科學史反思。</td>
+          </tr>
+          <tr>
+            <td>評量收束</td>
+            <td>使用綜合評量卷檢核知識理解，搭配解題簡報檢討。</td>
+            <td>試卷、解題簡報</td>
+            <td>素養題、圖表題、機制推論與跨章整合。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>科學故事時間線</h2>
+        <p>將科普文章與補充文章中的關鍵事件濃縮成課堂可投影的敘事線。</p>
+      </div>
+      <div class="timeline">
+        <div class="time-item"><strong>1980s</strong><span>體外轉錄技術成熟，科學家開始想像把合成 mRNA 當作治療與疫苗平台。</span></div>
+        <div class="time-item"><strong>1995</strong><span>卡里科因 mRNA 研究難以取得資助而被降職，同時面臨疾病與家庭困境，但仍持續研究。</span></div>
+        <div class="time-item"><strong>1997-1998</strong><span>卡里科與魏斯曼在賓州大學相遇，免疫學與 RNA 化學的合作逐漸成形。</span></div>
+        <div class="time-item"><strong>2005</strong><span>兩人證明核苷修飾能降低外源性 mRNA 的免疫刺激，為 mRNA 疫苗打開關鍵技術門。</span></div>
+        <div class="time-item"><strong>2020</strong><span>COVID-19 病毒序列公布後，mRNA 疫苗平台展現快速設計與量產優勢。</span></div>
+        <div class="time-item"><strong>2023</strong><span>卡塔林．卡里科與德魯．魏斯曼獲得諾貝爾生理學或醫學獎。</span></div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="section-head">
+        <h2>完整教學素材庫</h2>
+        <p>所有連結皆指向原資料夾內檔案；PDF 可直接開啟預覽，DOCX 適合下載後編修。</p>
+      </div>
+      <div class="resource-grid">
+        <article class="resource">
+          <a class="thumb" href="https://drive.google.com/file/d/1D9xKIPCTQAfMgBFjrWeHfGOoFKOMbSqO/view?usp=sharing"><img src="assets/2023諾貝爾生醫獎＿學習單（教師版）.jpg" alt="教師版學習單預覽"></a>
+          <div class="resource-body">
+            <span class="tag">教師版學習單</span>
+            <h3>mRNA 技術與生醫邊緣人的逆襲</h3>
+            <p>含課程基本資訊、影片簡介、生化機制解析、答案與評分標準。</p>
+            <div class="resource-actions"><a class="mini-btn" href="https://drive.google.com/file/d/1D9xKIPCTQAfMgBFjrWeHfGOoFKOMbSqO/view?usp=sharing">PDF</a><a class="mini-btn" href="https://drive.google.com/file/d/1-2yy4wwOEV4boHetga_qoqXMIwB3SuAh/view?usp=sharing">DOCX</a></div>
+          </div>
+        </article>
+        <article class="resource">
+          <a class="thumb" href="https://drive.google.com/file/d/1ocvxgRineslOvhGSCDem0yXmXBl7Kjnl/view?usp=sharing"><img src="assets/2023諾貝爾生醫獎＿學習單（學生版）.jpg" alt="學生版學習單預覽"></a>
+          <div class="resource-body">
+            <span class="tag">學生版學習單</span>
+            <h3>影片、科普文章、教學簡報學習單</h3>
+            <p>適合搭配影片與課堂講解，包含單選、多選、簡答與圖表判讀題。</p>
+            <div class="resource-actions"><a class="mini-btn" href="https://drive.google.com/file/d/1ocvxgRineslOvhGSCDem0yXmXBl7Kjnl/view?usp=sharing">PDF</a><a class="mini-btn" href="https://drive.google.com/file/d/1-2yy4wwOEV4boHetga_qoqXMIwB3SuAh/view?usp=sharing">DOCX</a></div>
+          </div>
+        </article>
+        <article class="resource">
+          <a class="thumb" href="https://drive.google.com/file/d/1n7ERjTc_DquQ6IIErDUTwKPBgBMydLWQ/view?usp=sharing"><img src="assets/2023諾貝爾生醫獎＿資訊圖.jpg" alt="資訊圖預覽"></a>
+          <div class="resource-body">
+            <span class="tag">資訊圖</span>
+            <h3>2023 諾貝爾生醫獎資訊圖</h3>
+            <p>可作為課堂投影、學習單前置閱讀，協助學生快速掌握核心概念。</p>
+            <div class="resource-actions"><a class="mini-btn" href="https://drive.google.com/file/d/1n7ERjTc_DquQ6IIErDUTwKPBgBMydLWQ/view?usp=sharing">PDF</a></div>
+          </div>
+        </article>
+        <article class="resource">
+          <a class="thumb" href="https://drive.google.com/file/d/1DojKzAZ_kBKFvFnrV6sTtmmZq_UhkHZ9/view?usp=sharing"><img src="assets/科普文章__科普文章：mRNA的奇幻旅程.jpg" alt="科普文章預覽"></a>
+          <div class="resource-body">
+            <span class="tag">科普文章</span>
+            <h3>從科學笑話到諾貝爾獎</h3>
+            <p>以故事敘事介紹卡里科的逆境、mRNA 瓶頸、核苷修飾與疫苗研發速度。</p>
+            <div class="resource-actions"><a class="mini-btn" href="https://drive.google.com/file/d/1DojKzAZ_kBKFvFnrV6sTtmmZq_UhkHZ9/view?usp=sharing">PDF</a><a class="mini-btn" href="https://drive.google.com/file/d/1jhm2ChaZ7knJMb2osvMkYOQoHNxR8Gbf/view?usp=sharing">DOCX</a></div>
+          </div>
+        </article>
+        <article class="resource">
+          <a class="thumb" href="https://drive.google.com/file/d/1Kpx6YEzDkhQyLu8hmPKDIZhMI7PawHY-/view?usp=sharing"><img src="assets/科普文章__mRNA的奇幻旅程＿科普簡報.jpg" alt="科普簡報預覽"></a>
+          <div class="resource-body">
+            <span class="tag">科普簡報</span>
+            <h3>mRNA 的奇幻旅程簡報</h3>
+            <p>適合用於課堂講述科學史與技術突破，也可供學生口頭報告參考。</p>
+            <div class="resource-actions"><a class="mini-btn" href="https://drive.google.com/file/d/1Kpx6YEzDkhQyLu8hmPKDIZhMI7PawHY-/view?usp=sharing">PDF</a></div>
+          </div>
+        </article>
+        <article class="resource">
+          <a class="thumb" href="https://drive.google.com/file/d/1LYuFSL37nq4tu_LJ3KqdDd9gffrrpTOg/view?usp=sharing"><img src="assets/補充文章__2023 Nobel Biology Teaching Guide.jpg" alt="補充文章預覽"></a>
+          <div class="resource-body">
+            <span class="tag">補充文章</span>
+            <h3>高中生物教學補充與專題研究指引</h3>
+            <p>深入比較疫苗技術、說明 TLR 與核苷修飾，並延伸至細胞重編程與抗老化醫學。</p>
+            <div class="resource-actions"><a class="mini-btn" href="https://drive.google.com/file/d/1LYuFSL37nq4tu_LJ3KqdDd9gffrrpTOg/view?usp=sharing">PDF</a><a class="mini-btn" href="https://drive.google.com/file/d/1LMXGGw7uDoYbDhRl_sZCFPBGrMrKNoBw/view?usp=sharing">DOCX</a></div>
+          </div>
+        </article>
+        <article class="resource">
+          <a class="thumb" href="https://drive.google.com/file/d/1C39tRAMtDS0aX69Rxl44nOYwJ-MxjRRp/view?usp=sharing"><img src="assets/測驗考題__高中選修生物3：免疫系統與mRNA技術綜合評量卷.jpg" alt="評量卷預覽"></a>
+          <div class="resource-body">
+            <span class="tag">試卷考題</span>
+            <h3>免疫系統與 mRNA 技術綜合評量卷</h3>
+            <p>結合選修生物三免疫系統，適合課後測驗或專題結束後總結評量。</p>
+            <div class="resource-actions"><a class="mini-btn" href="https://drive.google.com/file/d/1C39tRAMtDS0aX69Rxl44nOYwJ-MxjRRp/view?usp=sharing">PDF</a><a class="mini-btn" href="https://drive.google.com/file/d/1AleSDU6o-59FBinzj06JFeDsFJPa6onl/view?usp=sharing">DOCX</a></div>
+          </div>
+        </article>
+        <article class="resource">
+          <a class="thumb" href="https://drive.google.com/file/d/1Hmbh-RUDAvv2yf6Ms184Peo3O2SLMAHm/view?usp=sharing"><img src="assets/測驗考題__2023諾貝爾生醫獎＿解題簡報.jpg" alt="解題簡報預覽"></a>
+          <div class="resource-body">
+            <span class="tag">考題詳解簡報</span>
+            <h3>2023 諾貝爾生醫獎解題簡報</h3>
+            <p>搭配評量卷使用，適合檢討時強化題目背後的生物機制與判讀邏輯。</p>
+            <div class="resource-actions"><a class="mini-btn" href="https://drive.google.com/file/d/1Hmbh-RUDAvv2yf6Ms184Peo3O2SLMAHm/view?usp=sharing">PDF</a></div>
+          </div>
+        </article>
+        <article class="resource">
+          <a class="thumb doc" href="https://drive.google.com/file/d/1ZO4YpU_-96LH6TQGRuJYQ321UxYfMG2V/view?usp=sharing">MP4</a>
+          <div class="resource-body">
+            <span class="tag">原始影片</span>
+            <h3>泛科學 720p 影片檔</h3>
+            <p>本機影片可離線播放，適合無網路教室；也可搭配泛科學原文進行延伸閱讀。</p>
+            <div class="resource-actions"><a class="mini-btn" href="https://drive.google.com/file/d/1ZO4YpU_-96LH6TQGRuJYQ321UxYfMG2V/view?usp=sharing">MP4</a><a class="mini-btn" href="https://pansci.asia/archives/371366">原文</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="assessment">
+      <div class="section-head">
+        <h2>評量與討論題設計</h2>
+        <p>依資料夾內學習單與評量卷，整理出可直接使用的三種課堂評量方向。</p>
+      </div>
+      <div class="question-bank">
+        <article class="q-card">
+          <h3>基礎概念題</h3>
+          <p><b>目標：</b>確認學生能用中心法則說明 mRNA 的角色，並分辨 DNA、mRNA、蛋白質與抗體的功能差異。</p>
+        </article>
+        <article class="q-card">
+          <h3>資料分析題</h3>
+          <p><b>目標：</b>比較未修飾、假尿嘧啶修飾、N1-甲基假尿嘧啶修飾 mRNA 對發炎因子與蛋白表現量的影響。</p>
+        </article>
+        <article class="q-card">
+          <h3>科學本質題</h3>
+          <p><b>目標：</b>討論卡里科長期不被看好的研究歷程，反思基礎研究、失敗經驗與社會需求如何共同推動科學突破。</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>外部參考來源</h2>
+        <p>本頁主要根據資料夾內文件整理；以下列出文件中反覆引用且適合學生延伸閱讀的公開來源。</p>
+      </div>
+      <ul class="source-list">
+        <li><a href="https://www.nobelprize.org/prizes/medicine/2023/summary/">The Nobel Prize in Physiology or Medicine 2023</a>：諾貝爾獎官方介紹，說明獲獎理由與研究重要性。</li>
+        <li><a href="https://pansci.asia/archives/371366">泛科學：mRNA 疫苗背後的辛酸血淚</a>：本資料夾影片與科普文章相互呼應的原始科普內容。</li>
+        <li><a href="https://smctw.tw/16522/">台灣科技媒體中心：2023 諾貝爾生醫獎官方新聞稿全文翻譯</a>：適合教師備課時補充正式中文背景。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">臺北市麗山高中生物科 林獻升老師製作｜2023諾貝爾生醫獎_mRNA疫苗 教學網頁</div>
+  </footer>
+</body>
+</html>
